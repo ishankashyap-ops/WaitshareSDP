@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaitShare - About</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container py-4">
+
+    <div class="text-center mb-4">
+      <h1 class="h2">About WaitShare</h1>
+      <p class="lead text-muted mb-1">Real-Time Public Transport Waiting-Time Information System</p>
+      <p class="small text-muted">Project ID SIH26205 &bull; City bus &bull; Coimbatore, Tamil Nadu &bull; SDP Assignment</p>
+    </div>
+
+    <!-- Problem / idea -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">The gap</h5>
+          <p class="card-text">Passengers often reach a bus stop without reliable information about delays, crowding or service changes.</p>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">The idea</h5>
+          <p class="card-text">Passengers already observe what is happening. WaitShare turns these local observations into shared updates.</p>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">The outcome</h5>
+          <p class="card-text">A clearer picture of current conditions for commuters, and recurring-issue patterns for operators.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- Users -->
+    <h2 class="h4">Who uses it?</h2>
+    <div class="table-responsive mb-4">
+      <table class="table table-bordered bg-white">
+        <thead class="table-light"><tr><th>Role</th><th>Needs</th><th>In this website</th><th>Password required</th></tr></thead>
+        <tbody>
+          <tr><td>Passenger</td><td>Current, easy-to-understand updates</td><td>Select stop, submit report, view feed and confidence</td><td>Medium (4 of 6 rules)</td></tr>
+          <tr><td>Transport Operator</td><td>See recurring delays and crowded stops</td><td>Everything above + summary table per stop</td><td>Strong (5 of 6 rules)</td></tr>
+          <tr><td>Administrator</td><td>Manage reports and data</td><td>Everything above + delete reports, reset demo data</td><td>Very Strong (6 of 6 rules)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- How reports are validated -->
+    <h2 class="h4">How a report becomes a trusted update</h2>
+    <ol class="mb-2">
+      <li><strong>Receive</strong> the report (route, stop, type, minutes ago).</li>
+      <li><strong>Validate</strong> required fields; reject if missing.</li>
+      <li><strong>Check age</strong>; older than 30 minutes is marked <em>expired</em>.</li>
+      <li><strong>Check spam</strong>; the same user cannot repeat the same report within 2 minutes.</li>
+      <li><strong>Compare</strong> with recent reports for the same stop.</li>
+      <li><strong>Publish</strong> the latest status with <em>High confidence</em> (2 or more matching reports and more matches than contradictions) or <em>Needs confirmation</em>.</li>
+    </ol>
+    <p class="small text-muted mb-4">Reports flagged twice are hidden as "Under review". This is the algorithm and flowchart from the project presentation.</p>
+
+    <!-- Password rules -->
+    <h2 class="h4">Password strength rules</h2>
+    <p>Strength is the number of rules a password passes (out of 6). Very common passwords are always Weak.</p>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <ul class="list-group">
+          <li class="list-group-item">At least 8 characters</li>
+          <li class="list-group-item">One lowercase letter</li>
+          <li class="list-group-item">One uppercase letter</li>
+          <li class="list-group-item">One number</li>
+          <li class="list-group-item">One special character</li>
+          <li class="list-group-item">At least 12 characters</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <table class="table table-bordered bg-white">
+          <thead class="table-light"><tr><th>Rules passed</th><th>Strength</th></tr></thead>
+          <tbody>
+            <tr><td>0 - 3</td><td><span class="badge bg-danger">Weak</span></td></tr>
+            <tr><td>4</td><td><span class="badge bg-warning text-dark">Medium</span></td></tr>
+            <tr><td>5</td><td><span class="badge bg-info text-dark">Strong</span></td></tr>
+            <tr><td>6</td><td><span class="badge bg-success">Very Strong</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Test cases -->
+    <h2 class="h4">Test cases</h2>
+    <div class="table-responsive mb-4">
+      <table class="table table-bordered bg-white">
+        <thead class="table-light"><tr><th>Type</th><th>Input</th><th>Expected result</th></tr></thead>
+        <tbody>
+          <tr><td>Normal</td><td>Valid delay report, 2 minutes ago</td><td>Accepted; summary updated</td></tr>
+          <tr><td>Invalid</td><td>Report with empty "minutes ago"</td><td>Rejected with message</td></tr>
+          <tr><td>Boundary</td><td>Report older than 30 minutes</td><td>Expired; not shown as live</td></tr>
+          <tr><td>Login</td><td>3 wrong passwords in a row</td><td>Sign-in locked for 30 seconds</td></tr>
+          <tr><td>Register</td><td>Operator account with a Medium password</td><td>Rejected; Strong password required</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Website components -->
+    <h2 class="h4">Website components</h2>
+    <div class="table-responsive mb-4">
+      <table class="table table-bordered bg-white">
+        <thead class="table-light"><tr><th>File</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>index.html + js/login.js</td><td>Login page: field checks, credential check, lockout</td></tr>
+          <tr><td>register.html + js/register.js</td><td>Registration with live password meter and role-based strength</td></tr>
+          <tr><td>js/password.js</td><td>The six password rules and required strength per role</td></tr>
+          <tr><td>dashboard.html + js/dashboard.js</td><td>Stop selection, report form, feed, summary, operator table</td></tr>
+          <tr><td>js/data.js</td><td>Demo routes/stops, report validation, confidence calculation</td></tr>
+          <tr><td>js/common.js</td><td>Navbar, session handling, demo accounts, localStorage helpers</td></tr>
+          <tr><td>about.html</td><td>This page</td></tr>
+          <tr><td>vendor/ and css/</td><td>Bootstrap 5 (layout and components) and a few custom styles</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script>renderNavbar("about");</script>
+</body>
+</html>
