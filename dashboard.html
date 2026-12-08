@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaitShare - Dashboard</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container py-4">
+
+    <h1 class="h4 mb-1">Dashboard</h1>
+    <p class="text-muted" id="welcomeText"></p>
+
+    <!-- 1. Summary cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="stat" id="statLive">0</div><div class="small text-muted">Live reports</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="stat" id="statExpired">0</div><div class="small text-muted">Expired reports</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="stat" id="statStops">0</div><div class="small text-muted">Stops with updates</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card text-center"><div class="card-body">
+          <div class="stat" id="statHigh">0</div><div class="small text-muted">High confidence stops</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- 2. Find service + submit report -->
+      <div class="col-12 col-lg-5">
+        <div class="card">
+          <div class="card-header fw-bold">1. Find service &amp; submit a report</div>
+          <div class="card-body">
+            <div id="reportAlert"></div>
+            <form id="reportForm" novalidate>
+              <div class="mb-3">
+                <label for="route" class="form-label">Route</label>
+                <select class="form-select" id="route"></select>
+              </div>
+              <div class="mb-3">
+                <label for="stop" class="form-label">Bus stop</label>
+                <select class="form-select" id="stop"></select>
+              </div>
+              <div class="mb-3">
+                <label for="type" class="form-label">What did you see?</label>
+                <select class="form-select" id="type"></select>
+              </div>
+              <div class="mb-3">
+                <label for="minutesAgo" class="form-label">Seen how many minutes ago?</label>
+                <input type="number" class="form-control" id="minutesAgo" value="0" min="0">
+                <div class="form-text">Reports older than 30 minutes are rejected as expired.</div>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Submit report</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Stop status + feed -->
+      <div class="col-12 col-lg-7">
+        <div class="card mb-4">
+          <div class="card-header fw-bold">2. Current status at this stop</div>
+          <div class="card-body" id="stopSummary"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header fw-bold">3. Recent reports (feed)</div>
+          <ul class="list-group list-group-flush" id="feed"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Operator / Admin only -->
+    <div class="card mt-4 d-none" id="operatorPanel">
+      <div class="card-header fw-bold d-flex justify-content-between align-items-center">
+        <span>4. Operator summary - live reports per stop</span>
+        <button class="btn btn-sm btn-outline-secondary d-none" id="resetBtn">Reset demo data</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm mb-0 align-middle">
+          <thead class="table-light">
+            <tr><th>Route</th><th>Stop</th><th>Main issue</th><th>Live reports</th><th>Confidence</th></tr>
+          </thead>
+          <tbody id="operatorTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="small text-muted mt-4">
+      WaitShare supplements official information; it does not replace operator announcements or guarantee arrival times.
+    </p>
+  </main>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

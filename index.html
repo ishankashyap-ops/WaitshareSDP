@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaitShare - Login</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5">
+
+        <div class="text-center mb-4">
+          <h1 class="h3">Sign in to WaitShare</h1>
+          <p class="text-muted">Real-time public transport waiting-time information</p>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <div id="loginAlert"></div>
+
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="you@example.com" autocomplete="username">
+                <div class="invalid-feedback" id="emailError"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" autocomplete="current-password">
+                  <button class="btn btn-outline-secondary" type="button" id="togglePw">Show</button>
+                  <div class="invalid-feedback" id="passwordError"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100" id="loginBtn">Sign in</button>
+            </form>
+
+            <p class="text-center mt-3 mb-0">New here? <a href="register.html">Create an account</a></p>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="card-body small">
+            <strong>Demo accounts</strong> (click to fill)
+            <ul class="list-unstyled mb-0 mt-2">
+              <li><a href="#" class="demo-fill" data-email="passenger@demo.com" data-pw="Pass1234">Passenger</a> - passenger@demo.com / Pass1234</li>
+              <li><a href="#" class="demo-fill" data-email="operator@demo.com" data-pw="Oper@1234">Operator</a> - operator@demo.com / Oper@1234</li>
+              <li><a href="#" class="demo-fill" data-email="admin@demo.com" data-pw="Admin@Wait2026!">Admin</a> - admin@demo.com / Admin@Wait2026!</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
