@@ -1,35 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Defines the character encoding and makes the page responsive on different screen sizes -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Sets the title displayed in the browser tab -->
   <title>WaitShare - Login</title>
+
+  <!-- Links Bootstrap and the custom CSS file for styling -->
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <!-- Empty container where the navigation bar is loaded using JavaScript -->
   <div id="navbar"></div>
 
+  <!-- Main login page content -->
   <main class="container py-5">
     <div class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-5">
 
+        <!-- Displays the login page heading and project description -->
         <div class="text-center mb-4">
           <h1 class="h3">Sign in to WaitShare</h1>
           <p class="text-muted">Real-time public transport waiting-time information</p>
         </div>
 
+        <!-- Login card containing the form -->
         <div class="card shadow-sm">
           <div class="card-body p-4">
+
+            <!-- Displays login success or error messages -->
             <div id="loginAlert"></div>
 
+            <!-- Login form; novalidate disables the browser's default validation messages -->
             <form id="loginForm" novalidate>
+
+              <!-- Email input field and its validation error message -->
               <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
                 <input type="email" class="form-control" id="email" placeholder="you@example.com" autocomplete="username">
                 <div class="invalid-feedback" id="emailError"></div>
               </div>
 
+              <!-- Password input field with a button to show or hide the password -->
               <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <div class="input-group">
@@ -39,17 +56,22 @@
                 </div>
               </div>
 
+              <!-- Submits the login form for validation and authentication -->
               <button type="submit" class="btn btn-primary w-100" id="loginBtn">Sign in</button>
             </form>
 
+            <!-- Provides a link to the registration page for new users -->
             <p class="text-center mt-3 mb-0">New here? <a href="register.html">Create an account</a></p>
           </div>
         </div>
 
+        <!-- Demo account section containing pre-defined login credentials -->
         <div class="card mt-3">
           <div class="card-body small">
             <strong>Demo accounts</strong> (click to fill)
             <ul class="list-unstyled mb-0 mt-2">
+
+              <!-- Clicking these links fills the login form with the corresponding demo credentials -->
               <li><a href="#" class="demo-fill" data-email="passenger@demo.com" data-pw="Pass1234">Passenger</a> - passenger@demo.com / Pass1234</li>
               <li><a href="#" class="demo-fill" data-email="operator@demo.com" data-pw="Oper@1234">Operator</a> - operator@demo.com / Oper@1234</li>
               <li><a href="#" class="demo-fill" data-email="admin@demo.com" data-pw="Admin@Wait2026!">Admin</a> - admin@demo.com / Admin@Wait2026!</li>
@@ -61,8 +83,16 @@
     </div>
   </main>
 
+  <!-- Loads Bootstrap JavaScript components -->
   <script src="vendor/bootstrap.bundle.min.js"></script>
+
+  <!-- Loads common JavaScript functions shared across the website -->
   <script src="js/common.js"></script>
+
+  <!-- Loads the JavaScript responsible for login form functionality -->
   <script src="js/login.js"></script>
 </body>
 </html>
+
+              
+ 
